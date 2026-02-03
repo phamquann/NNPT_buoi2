@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách Sản phẩm</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #333;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h1>Danh sách Sản phẩm</h1>
+    <ul id="productList"></ul>
+
+    <script>
+        // Câu 1: Khai báo constructor function Product
+        let Product = function (id, name, price, quantity, category, isAvailable) {
+            this.id = id;
+            this.name = name;
+            this.price = price;
+            this.quantity = quantity;
+            this.category = category;
+            this.isAvailable = isAvailable;
+            
+            this.getTotalValue = function () {
+                return this.price * this.quantity;
+            }
+            
+            this.getStatus = function () {
+                return this.isAvailable ? "Đang bán" : "Ngừng bán";
+            }
+        }
+
+        // Câu 2: Khởi tạo mảng products
+        let products = [];
+        products.push(new Product(1, "iPhone 15 Pro Max", 35000000, 10, "Electronics", true));
+        products.push(new Product(2, "MacBook Pro M3", 45000000, 5, "Electronics", true));
+        products.push(new Product(3, "AirPods Pro 2", 6500000, 0, "Accessories", true));
+        products.push(new Product(4, "Apple Watch Ultra 2", 22000000, 8, "Accessories", true));
+        products.push(new Product(5, "iPad Air", 18000000, 12, "Electronics", false));
+        products.push(new Product(6, "Magic Mouse", 2500000, 15, "Accessories", true));
+        products.push(new Product(7, "Samsung Galaxy S24", 28000000, 7, "Electronics", true));
+        products.push(new Product(8, "Leather Case", 1200000, 0, "Accessories", false));
+
+        console.log("=== DANH SÁCH SẢN PHẨM ===");
+        console.log(products);
+        console.log("\n");
+
+        // Câu 3: Mảng chỉ chứa name và price
+        let productNamePrice = products.map(
+            (product) => ({
+                name: product.name,
+                price: product.price
+            })
+        );
+
+        console.log("=== Câu 3: Mảng chỉ chứa name và price ===");
+        console.log(productNamePrice);
+        console.log("\n");
+
+        // Câu 4: Sản phẩm còn hàng
+        let productsInStock = products.filter(
+            function (product) {
+                return product.quantity > 0;
+            }
+        );
+
+        console.log("=== Câu 4: Sản phẩm còn hàng trong kho ===");
+        console.log(productsInStock);
+        console.log("\n");
+
+        // Câu 5: Kiểm tra sản phẩm giá > 30tr
+        let hasExpensiveProduct = products.some(
+            function (product) {
+                return product.price > 30000000;
+            }
+        );
+
+        console.log("=== Câu 5: Có sản phẩm giá trên 30,000,000? ===");
+        console.log(hasExpensiveProduct);
+        console.log("\n");
+
+        // Câu 6: Kiểm tra Accessories
+        let allAccessoriesAvailable = products
+            .filter(function (product) {
+                return product.category === "Accessories";
+            })
+            .every(function (product) {
+                return product.isAvailable === true;
+            });
+        
+        console.log("=== Câu 6: Tất cả Accessories có đang bán không? ===");
+        console.log(allAccessoriesAvailable);
+        console.log("\n");
+
+        // Câu 7: Tính tổng giá trị kho
+        let totalInventoryValue = products.reduce(
+            function (sum, product) {
+                return sum += product.getTotalValue();
+            }, 0
+        );
+
+        console.log("=== Câu 7: Tổng giá trị kho hàng ===");
+        console.log(`${totalInventoryValue.toLocaleString('vi-VN')} VNĐ`);
+        console.log("\n");
+
+        // Câu 8: For...of
+        console.log("=== Câu 8: Duyệt mảng bằng for...of ===");
+        for (const product of products) {
+            console.log(`${product.name} - ${product.category} - ${product.getStatus()}`);
+        }
+        console.log("\n");
+
+        // Câu 9: For...in
+        console.log("=== Câu 9: Dùng for...in để in thuộc tính ===");
+        console.log("Thông tin sản phẩm đầu tiên:");
+        for (const key in products[0]) {
+            console.log(`  Tên thuộc tính: ${key}`);
+            console.log(`  Giá trị tương ứng: ${products[0][key]}`);
+            console.log("  ---");
+        }
+        console.log("\n");
+
+        // Câu 10: Sản phẩm đang bán và còn hàng
+        let availableProductsInStock = products
+            .filter(function (product) {
+                return product.isAvailable === true && product.quantity > 0;
+            })
+            .map(function (product) {
+                return product.name;
+            });
+
+        console.log("=== Câu 10: Sản phẩm đang bán và còn hàng ===");
+        console.log(availableProductsInStock);
+
+        // Hiển thị danh sách sản phẩm
+        let html = '';
+        products.forEach(function(p) {
+            html += `<li>
+                <strong>${p.name}</strong><br>
+                Giá: ${p.price.toLocaleString('vi-VN')} VNĐ | 
+                Số lượng: ${p.quantity} | 
+                Danh mục: ${p.category} | 
+                ${p.getStatus()}
+            </li>`;
+        });
+        document.getElementById('productList').innerHTML = html;
+    </script>
+</body>
+</html>
